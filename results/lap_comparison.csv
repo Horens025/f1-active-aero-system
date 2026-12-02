@@ -1,0 +1,4 @@
+configuration,lap_time_s,delta_vs_fixed_hd_s,top_speed_kmh,avg_speed_kmh,avg_corner_speed_kmh,peak_downforce_N,peak_drag_N,straight_mode_pct
+Fixed High-Downforce (30°),82.277,0.0,296.54,253.56,241.43,25663.3,8922.5,0.0
+Fixed Low-Drag (0°),83.985,1.708,369.61,248.4,214.42,26495.9,6725.0,100.0
+Active Aero (0° / 30°),76.25,-6.027,368.71,273.6,250.45,39433.1,13709.9,59.2

@@ -1,0 +1,65 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2312 / OpenFOAM-11                   |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+Uinlet          80.0;   // Swept across 50, 80, 90 m/s by run_sweep.sh
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform ($Uinlet 0 0);
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform ($Uinlet 0 0);
+    }
+
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform (0 0 0);
+        value           uniform ($Uinlet 0 0);
+    }
+
+    ground
+    {
+        // Moving ground plane matching free-stream velocity
+        type            fixedValue;
+        value           uniform ($Uinlet 0 0);
+    }
+
+    top
+    {
+        type            slip;
+    }
+
+    symmetryPlane
+    {
+        type            symmetry;
+    }
+
+    farSide
+    {
+        type            slip;
+    }
+
+    wing
+    {
+        type            noSlip;
+    }
+}
+// ************************************************************************* //

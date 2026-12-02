@@ -1,0 +1,22 @@
+# Python caches
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Intermediate video/audio stems & extracted debug preview frames
+video/audio/*.wav
+video/audio/*.mp3
+video/audio/concat.txt
+video/audio/scene_manifest.json
+video/explainer_silent.mp4
+video/preview_frames/
+video/blueprint_previews/
+results/F1_Active_Aero_Project_Explainer.mp4
+
+# OpenFOAM runtime outputs (if executed locally)
+cfd/openfoam_runs/
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,72 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2312 / OpenFOAM-11                   |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Domain for Front Wing (c = 0.50 m, half-span = 0.90 m)
+// Inlet: -5c = -2.50 m; Outlet: +10c behind TE = +5.50 m; Top: 5c = 2.60 m; Side: 2.70 m
+scale   1;
+
+vertices
+(
+    (-2.50  0.00  0.00) // 0
+    ( 5.50  0.00  0.00) // 1
+    ( 5.50  2.60  0.00) // 2
+    (-2.50  2.60  0.00) // 3
+    (-2.50  0.00  2.70) // 4
+    ( 5.50  0.00  2.70) // 5
+    ( 5.50  2.60  2.70) // 6
+    (-2.50  2.60  2.70) // 7
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) (160 52 54) simpleGrading (1 2 1.5)
+);
+
+boundary
+(
+    inlet
+    {
+        type patch;
+        faces ((0 4 7 3));
+    }
+    outlet
+    {
+        type patch;
+        faces ((1 2 6 5));
+    }
+    ground
+    {
+        type wall;
+        faces ((0 1 5 4));
+    }
+    top
+    {
+        type patch;
+        faces ((3 7 6 2));
+    }
+    symmetryPlane
+    {
+        type symmetry;
+        faces ((0 3 2 1));
+    }
+    farSide
+    {
+        type patch;
+        faces ((4 5 6 7));
+    }
+);
+
+// ************************************************************************* //

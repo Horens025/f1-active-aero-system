@@ -1,0 +1,35 @@
+[
+  {
+    "configuration": "Fixed High-Downforce (30\u00b0)",
+    "lap_time_s": 82.277,
+    "delta_vs_fixed_hd_s": 0.0,
+    "top_speed_kmh": 296.54,
+    "avg_speed_kmh": 253.56,
+    "avg_corner_speed_kmh": 241.43,
+    "peak_downforce_N": 25663.3,
+    "peak_drag_N": 8922.5,
+    "straight_mode_pct": 0.0
+  },
+  {
+    "configuration": "Fixed Low-Drag (0\u00b0)",
+    "lap_time_s": 83.985,
+    "delta_vs_fixed_hd_s": 1.708,
+    "top_speed_kmh": 369.61,
+    "avg_speed_kmh": 248.4,
+    "avg_corner_speed_kmh": 214.42,
+    "peak_downforce_N": 26495.9,
+    "peak_drag_N": 6725.0,
+    "straight_mode_pct": 100.0
+  },
+  {
+    "configuration": "Active Aero (0\u00b0 / 30\u00b0)",
+    "lap_time_s": 76.25,
+    "delta_vs_fixed_hd_s": -6.027,
+    "top_speed_kmh": 368.71,
+    "avg_speed_kmh": 273.6,
+    "avg_corner_speed_kmh": 250.45,
+    "peak_downforce_N": 39433.1,
+    "peak_drag_N": 13709.9,
+    "straight_mode_pct": 59.2
+  }
+]

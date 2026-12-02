@@ -1,0 +1,29 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2312 / OpenFOAM-11                   |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+
+forceCoeffs1
+{
+    type            forceCoeffs;
+    libs            ("libforces.so");
+    writeControl    timeStep;
+    writeInterval   10;
+
+    patches         (wing);
+    rho             rhoInf;
+    rhoInf          1.225;
+
+    // Positive Cl = Downforce (-Y direction); Positive Cd = Drag (+X direction)
+    liftDir         (0 -1 0);
+    dragDir         (1 0 0);
+    pitchAxis       (0 0 1);
+    CofR            (0.25 0.085 0);
+
+    magUInf         80.0;
+    lRef            0.50;
+    Aref            0.45;   // Half-span front wing reference area (0.90 m * 0.50 m)
+}
